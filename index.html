@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Grade Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: #0b2a6f;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .box {
+            background-color: white;
+            width: 380px;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0b2a6f;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+            color: #0b2a6f;
+            border: 2px solid #0b2a6f;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: white;
+            color: #0b2a6f;
+            border: 2px solid #0b2a6f;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #dce6fa;
+        }
+
+        #results {
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .pass {
+            color: #0b2a6f;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: #0b2a6f;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Grade Checker</h1>
+
+    <!-- Step 1: boxes to type the three scores -->
+    <label for="score1">Score for MATH121</label>
+    <input type="number" id="score1" min="0" max="100">
+
+    <label for="score2">Score for CS111</label>
+    <input type="number" id="score2" min="0" max="100">
+
+    <label for="score3">Score for FDE 1</label>
+    <input type="number" id="score3" min="0" max="100">
+
+    <button onclick="checkGrades()">Check Grades</button>
+
+    <!-- The results are shown here -->
+    <div id="results"></div>
+</div>
+
+<script>
+    // This runs when the "Check Grades" button is clicked.
+    // It follows the same steps as main.py from part 1.
+    function checkGrades() {
+
+        // Step 1: get the three scores from the boxes
+        let text1 = document.getElementById("score1").value;
+        let text2 = document.getElementById("score2").value;
+        let text3 = document.getElementById("score3").value;
+
+        // Make sure all three boxes were filled in
+        if (text1 == "" || text2 == "" || text3 == "") {
+            document.getElementById("results").innerHTML =
+                "<span class='fail'>Please enter all three scores.</span>";
+            return;
+        }
+
+        let score1 = parseFloat(text1);
+        let score2 = parseFloat(text2);
+        let score3 = parseFloat(text3);
+
+        // Course 1 grade and pass/fail
+        let grade1;
+        if (score1 >= 80) {
+            grade1 = "A";
+        } else if (score1 >= 70) {
+            grade1 = "B";
+        } else if (score1 >= 60) {
+            grade1 = "C";
+        } else if (score1 >= 50) {
+            grade1 = "D";
+        } else {
+            grade1 = "F";
+        }
+
+        let result1;
+        if (score1 >= 50) {
+            result1 = "Pass";
+        } else {
+            result1 = "Fail";
+        }
+
+        // Course 2 grade and pass/fail
+        let grade2;
+        if (score2 >= 80) {
+            grade2 = "A";
+        } else if (score2 >= 70) {
+            grade2 = "B";
+        } else if (score2 >= 60) {
+            grade2 = "C";
+        } else if (score2 >= 50) {
+            grade2 = "D";
+        } else {
+            grade2 = "F";
+        }
+
+        let result2;
+        if (score2 >= 50) {
+            result2 = "Pass";
+        } else {
+            result2 = "Fail";
+        }
+
+        // Course 3 grade and pass/fail
+        let grade3;
+        if (score3 >= 80) {
+            grade3 = "A";
+        } else if (score3 >= 70) {
+            grade3 = "B";
+        } else if (score3 >= 60) {
+            grade3 = "C";
+        } else if (score3 >= 50) {
+            grade3 = "D";
+        } else {
+            grade3 = "F";
+        }
+
+        let result3;
+        if (score3 >= 50) {
+            result3 = "Pass";
+        } else {
+            result3 = "Fail";
+        }
+
+        // Average
+        let average = (score1 + score2 + score3) / 3;
+
+        // Overall verdict
+        let verdict;
+        if (score1 >= 50 && score2 >= 50 && score3 >= 50) {
+            verdict = "You passed all three courses. Well done!";
+        } else if (average >= 50) {
+            verdict = "Your average is a pass, but you failed at least one course.";
+        } else {
+            verdict = "Overall fail. Your average is below 50.";
+        }
+
+        // Build the text to show on the page
+        let output = "<h3>Results</h3>";
+        output = output + "MATH121: " + score1 + " - Grade: " + grade1 +
+                 " <span class='" + result1.toLowerCase() + "'>" + result1 + "</span><br>";
+        output = output + "CS111: " + score2 + " - Grade: " + grade2 +
+                 " <span class='" + result2.toLowerCase() + "'>" + result2 + "</span><br>";
+        output = output + "FDE 1: " + score3 + " - Grade: " + grade3 +
+                 " <span class='" + result3.toLowerCase() + "'>" + result3 + "</span><br><br>";
+        output = output + "<b>Average:</b> " + average.toFixed(2) + "<br>";
+        output = output + "<b>Verdict:</b> " + verdict;
+
+        document.getElementById("results").innerHTML = output;
+    }
+</script>
+
+</body>
+</html>
